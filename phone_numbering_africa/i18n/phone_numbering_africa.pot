@@ -1,0 +1,191 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* phone_numbering_africa
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:25+0000\n"
+"PO-Revision-Date: 2026-12-22 09:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: phone_numbering_africa
+#. odoo-python
+#: code:addons/phone_numbering_africa/wizard/phone_numbering_wizard.py:0
+msgid "%s phone numbers converted."
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid ""
+".\n"
+"                    Remove a line to leave its number as it is."
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid ""
+".\n"
+"                    They cannot be converted and stay unchanged."
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid "Analyze Contacts"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__analyzed
+msgid "Analyzed"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid "Close"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__partner_id
+msgid "Contact"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid "Convert Numbers"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.actions.act_window,name:phone_numbering_africa.phone_numbering_wizard_action
+#: model:ir.model,name:phone_numbering_africa.model_phone_numbering_wizard
+#: model:ir.ui.menu,name:phone_numbering_africa.phone_numbering_wizard_menu
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid "Convert Old Phone Numbers"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__country_id
+msgid "Country of contacts without one"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__create_uid
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__create_date
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__old_number
+msgid "Current Number"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid ""
+"Côte d'Ivoire and Benin moved from 8 to 10 digits. The analysis lists the\n"
+"                    old numbers of your contacts; nothing changes until you confirm."
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_blacklist__display_name
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__display_name
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__field_name
+msgid "Field Name"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_blacklist__id
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__id
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__id
+msgid "ID"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__write_uid
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__write_date
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,help:phone_numbering_africa.field_phone_numbering_wizard__country_id
+msgid ""
+"Leave empty to skip the numbers typed without +225 or +229 on contacts that "
+"have no country."
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__new_number
+msgid "New Number"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid "No old phone number found."
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__line_ids
+msgid "Numbers"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid "Numbers ready to convert:"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid "Numbers to check:"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model,name:phone_numbering_africa.model_phone_numbering_wizard_line
+msgid "Old Phone Number"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model,name:phone_numbering_africa.model_phone_blacklist
+msgid "Phone Blacklist"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__ready_count
+msgid "Ready Count"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__review_count
+msgid "Review Count"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
+msgid "Skip these numbers"
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
