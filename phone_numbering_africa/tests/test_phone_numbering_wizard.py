@@ -88,11 +88,12 @@ class TestPhoneNumberingWizard(TransactionCase):
         self._analyze().action_convert()
         self.env.flush_all()
         self.env.cr.precommit.run()
-        tracking = self.env["mail.tracking.value"].search([
-            ("mail_message_id.model", "=", "res.partner"),
-            ("mail_message_id.res_id", "=", partner.id),
+        tracking = self.env["mail.message"].search([
+            ("model", "=", "res.partner"),
+            ("res_id", "=", partner.id),
+            ("message_type", "=", "tracking"),
         ])
-        self.assertIn("07 12 34 56", tracking.mapped("old_value_char"))
+        self.assertIn("07 12 34 56", "".join(tracking.mapped("body")))
 
     def test_access(self):
         user = new_test_user(self.env, login="phone_user", groups="base.group_user,base.group_partner_manager")

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_phone_numbering_wizard_system,phone.numbering.wizard.system,model_phone_numbering_wizard,base.group_system,crud,
+access_phone_numbering_wizard_line_system,phone.numbering.wizard.line.system,model_phone_numbering_wizard_line,base.group_system,crud,
