@@ -1,1 +1,2 @@
 from . import test_numbering_plan
+from . import test_phonenumbers_patch
