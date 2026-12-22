@@ -7,5 +7,6 @@
     "website": "https://github.com/Junmodeste/odoo-phone-numbering-africa",
     "license": "LGPL-3",
     "depends": ["contacts", "phone_validation"],
+    "post_init_hook": "post_init_hook",
     "installable": True,
 }
