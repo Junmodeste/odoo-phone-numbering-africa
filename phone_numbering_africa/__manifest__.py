@@ -7,6 +7,11 @@
     "website": "https://github.com/Junmodeste/odoo-phone-numbering-africa",
     "license": "LGPL-3",
     "depends": ["contacts", "phone_validation"],
+    "external_dependencies": {"python": ["phonenumbers"]},
+    "data": [
+        "security/ir.model.access.csv",
+        "wizard/phone_numbering_wizard_views.xml",
+    ],
     "post_init_hook": "post_init_hook",
     "installable": True,
 }
