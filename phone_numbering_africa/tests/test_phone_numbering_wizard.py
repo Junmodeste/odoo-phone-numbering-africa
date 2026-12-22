@@ -94,6 +94,21 @@ class TestPhoneNumberingWizard(TransactionCase):
         ])
         self.assertIn("07 12 34 56", tracking.mapped("old_value_char"))
 
+    def test_mobile(self):
+        partner = self._partner("22 41 23 45", self.ci, mobile="07 12 34 56")
+        self.env.flush_all()
+        self.env.cr.precommit.run()
+        self._analyze().action_convert()
+        self.assertEqual(partner.phone, "+225 27 22 4 12345")
+        self.assertEqual(partner.mobile, "+225 07 07 12 3456")
+        self.env.flush_all()
+        self.env.cr.precommit.run()
+        tracking = self.env["mail.tracking.value"].search([
+            ("mail_message_id.model", "=", "res.partner"),
+            ("mail_message_id.res_id", "=", partner.id),
+        ])
+        self.assertLessEqual({"22 41 23 45", "07 12 34 56"}, set(tracking.mapped("old_value_char")))
+
     def test_access(self):
         user = new_test_user(self.env, login="phone_user", groups="base.group_user,base.group_partner_manager")
         with self.assertRaises(AccessError):

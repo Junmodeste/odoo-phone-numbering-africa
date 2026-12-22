@@ -1,6 +1,6 @@
 # Odoo Phone Numbering Africa (Côte d'Ivoire, Bénin)
 
-[![Odoo 19](https://img.shields.io/badge/Odoo-19.0-714B67)](https://www.odoo.com)
+[![Odoo 18](https://img.shields.io/badge/Odoo-18.0-714B67)](https://www.odoo.com)
 [![tests](https://github.com/Junmodeste/odoo-phone-numbering-africa/actions/workflows/tests.yml/badge.svg)](https://github.com/Junmodeste/odoo-phone-numbering-africa/actions/workflows/tests.yml)
 [![License: LGPL-3](https://img.shields.io/badge/License-LGPL--3-blue.svg)](LICENSE)
 
@@ -37,7 +37,7 @@ Il fait aussi accepter par Odoo les numéros béninois actuels (`+229 01 …`), 
 
 ### Prérequis
 
-- Odoo 19 (Community ou Enterprise), modules `contacts` et `phone_validation` (fournis avec Odoo)
+- Odoo 18 (Community ou Enterprise), modules `contacts` et `phone_validation` (fournis avec Odoo)
 
 ### Installation
 
@@ -47,7 +47,7 @@ Il fait aussi accepter par Odoo les numéros béninois actuels (`+229 01 …`), 
 
 ### Versions supportées
 
-Une branche par version d'Odoo : [`20.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/20.0), [`19.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/19.0), [`18.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/18.0). Cette branche : Odoo 19.
+Une branche par version d'Odoo : [`20.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/20.0), [`19.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/19.0), [`18.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/18.0). Cette branche : Odoo 18.
 
 ### Licence
 
@@ -86,7 +86,7 @@ It also makes Odoo accept the current Beninese numbers (`+229 01 …`), which th
 
 ### Requirements
 
-- Odoo 19 (Community or Enterprise), `contacts` and `phone_validation` modules (shipped with Odoo)
+- Odoo 18 (Community or Enterprise), `contacts` and `phone_validation` modules (shipped with Odoo)
 
 ### Installation
 
@@ -96,7 +96,7 @@ It also makes Odoo accept the current Beninese numbers (`+229 01 …`), which th
 
 ### Supported versions
 
-One branch per Odoo version: [`20.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/20.0), [`19.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/19.0), [`18.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/18.0). This branch: Odoo 19.
+One branch per Odoo version: [`20.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/20.0), [`19.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/19.0), [`18.0`](https://github.com/Junmodeste/odoo-phone-numbering-africa/tree/18.0). This branch: Odoo 18.
 
 ### License
 
