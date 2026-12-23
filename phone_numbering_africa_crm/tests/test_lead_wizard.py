@@ -91,11 +91,33 @@ class TestLeadWizard(TransactionCase):
         self.assertEqual(no_country.phone, "07 12 34 56")
         self.assertEqual(removed.phone, "97 12 34 56")
 
+    def test_lead_left_out(self):
+        """Converting a contact never writes on a lead that the wizard does not convert."""
+        contact = self._partner("97 12 34 56", self.bj)
+        removed = self._lead("97 12 34 56", self.bj, partner_id=contact.id)
+        different = self._lead("97 12 34 56", self.bj, partner_id=contact.id)
+        # Numbers can differ on old databases; the ORM would align them.
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE crm_lead SET phone = %s WHERE id = %s", ["+229 01 97 65 43 21", different.id])
+        self.env.invalidate_all()
+
+        wizard = self._analyze()
+        self.assertFalse(self._line(wizard, different))
+        self._line(wizard, removed).unlink()
+        wizard.action_convert()
+        self.env.flush_all()
+        self.env.invalidate_all()
+        self.assertEqual(contact.phone, "+229 01 97 12 34 56")
+        self.assertEqual(removed.phone, "97 12 34 56")
+        self.assertEqual(different.phone, "+229 01 97 65 43 21")
+
     def test_usual_synchronization_kept(self):
         contact = self._partner("+33 1 23 45 67 89")
         lead = self._lead("+33 1 23 45 67 89", partner_id=contact.id)
         lead.phone = "+33 1 23 45 67 80"
         self.assertEqual(contact.phone, "+33 1 23 45 67 80")
+        contact.phone = "+33 1 23 45 67 81"
+        self.assertEqual(lead.phone, "+33 1 23 45 67 81")
 
     def test_administrator_without_crm_rights(self):
         contact = self._partner("07 12 34 56", self.ci)

@@ -1,6 +1,6 @@
 {
     "name": "Phone Numbering Africa - CRM",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "summary": "Convert the old 8-digit Ivorian and Beninese numbers of CRM leads too",
     "category": "Sales/CRM",
     "author": "Koffi Modeste Junior",
