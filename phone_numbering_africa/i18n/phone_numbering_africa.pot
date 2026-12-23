@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 09:25+0000\n"
-"PO-Revision-Date: 2026-12-22 09:25+0000\n"
+"POT-Creation-Date: 2026-12-23 09:19+0000\n"
+"PO-Revision-Date: 2026-12-23 09:19+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -43,7 +43,7 @@ msgstr ""
 
 #. module: phone_numbering_africa
 #: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
-msgid "Analyze Contacts"
+msgid "Analyze Numbers"
 msgstr ""
 
 #. module: phone_numbering_africa
@@ -54,11 +54,6 @@ msgstr ""
 #. module: phone_numbering_africa
 #: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
 msgid "Close"
-msgstr ""
-
-#. module: phone_numbering_africa
-#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__partner_id
-msgid "Contact"
 msgstr ""
 
 #. module: phone_numbering_africa
@@ -75,8 +70,10 @@ msgid "Convert Old Phone Numbers"
 msgstr ""
 
 #. module: phone_numbering_africa
-#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__country_id
-msgid "Country of contacts without one"
+#: model:ir.model.fields,help:phone_numbering_africa.field_phone_numbering_wizard__country_id
+msgid ""
+"Country of the numbers typed without +225 or +229 when no country is known. "
+"Leave empty to skip them."
 msgstr ""
 
 #. module: phone_numbering_africa
@@ -100,7 +97,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
 msgid ""
 "Côte d'Ivoire and Benin moved from 8 to 10 digits. The analysis lists the\n"
-"                    old numbers of your contacts; nothing changes until you confirm."
+"                    old numbers; nothing changes until you confirm."
+msgstr ""
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__country_id
+msgid "Default Country"
 msgstr ""
 
 #. module: phone_numbering_africa
@@ -135,10 +137,8 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: phone_numbering_africa
-#: model:ir.model.fields,help:phone_numbering_africa.field_phone_numbering_wizard__country_id
-msgid ""
-"Leave empty to skip the numbers typed without +225 or +229 on contacts that "
-"have no country."
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__record
+msgid "Name"
 msgstr ""
 
 #. module: phone_numbering_africa
@@ -188,7 +188,7 @@ msgstr ""
 
 #. module: phone_numbering_africa
 #: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
-msgid "Skip these numbers"
+msgid "Skip numbers without a country"
 msgstr ""
 
 #. module: phone_numbering_africa

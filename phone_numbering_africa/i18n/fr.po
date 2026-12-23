@@ -44,8 +44,8 @@ msgstr ". Ils ne peuvent pas être convertis et restent inchangés."
 
 #. module: phone_numbering_africa
 #: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
-msgid "Analyze Contacts"
-msgstr "Analyser les contacts"
+msgid "Analyze Numbers"
+msgstr "Analyser les numéros"
 
 #. module: phone_numbering_africa
 #: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__analyzed
@@ -56,11 +56,6 @@ msgstr "Analysé"
 #: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
 msgid "Close"
 msgstr "Fermer"
-
-#. module: phone_numbering_africa
-#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__partner_id
-msgid "Contact"
-msgstr "Contact"
 
 #. module: phone_numbering_africa
 #: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
@@ -77,8 +72,8 @@ msgstr "Convertir les anciens numéros"
 
 #. module: phone_numbering_africa
 #: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__country_id
-msgid "Country of contacts without one"
-msgstr "Pays des contacts qui n'en ont pas"
+msgid "Default Country"
+msgstr "Pays par défaut"
 
 #. module: phone_numbering_africa
 #: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard__create_uid
@@ -101,11 +96,10 @@ msgstr "Numéro actuel"
 #: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
 msgid ""
 "Côte d'Ivoire and Benin moved from 8 to 10 digits. The analysis lists the\n"
-"                    old numbers of your contacts; nothing changes until you confirm."
+"                    old numbers; nothing changes until you confirm."
 msgstr ""
 "La Côte d'Ivoire et le Bénin sont passés de 8 à 10 chiffres. L'analyse liste"
-" les anciens numéros de vos contacts ; rien ne change avant votre "
-"confirmation."
+" les anciens numéros ; rien ne change avant votre confirmation."
 
 #. module: phone_numbering_africa
 #: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_blacklist__display_name
@@ -141,11 +135,16 @@ msgstr "Mis à jour le"
 #. module: phone_numbering_africa
 #: model:ir.model.fields,help:phone_numbering_africa.field_phone_numbering_wizard__country_id
 msgid ""
-"Leave empty to skip the numbers typed without +225 or +229 on contacts that "
-"have no country."
+"Country of the numbers typed without +225 or +229 when no country is known. "
+"Leave empty to skip them."
 msgstr ""
-"Laissez vide pour ignorer les numéros saisis sans +225 ni +229 sur les "
-"contacts sans pays."
+"Pays des numéros saisis sans +225 ni +229 quand aucun pays n'est connu. "
+"Laissez vide pour les ignorer."
+
+#. module: phone_numbering_africa
+#: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__record
+msgid "Name"
+msgstr "Nom"
 
 #. module: phone_numbering_africa
 #: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__new_number
@@ -194,8 +193,8 @@ msgstr "Nombre de numéros à vérifier"
 
 #. module: phone_numbering_africa
 #: model_terms:ir.ui.view,arch_db:phone_numbering_africa.phone_numbering_wizard_view_form
-msgid "Skip these numbers"
-msgstr "Ignorer ces numéros"
+msgid "Skip numbers without a country"
+msgstr "Ignorer les numéros sans pays"
 
 #. module: phone_numbering_africa
 #: model:ir.model.fields,field_description:phone_numbering_africa.field_phone_numbering_wizard_line__wizard_id

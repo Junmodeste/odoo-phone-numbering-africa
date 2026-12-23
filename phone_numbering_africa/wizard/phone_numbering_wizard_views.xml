@@ -8,12 +8,12 @@
                 <field name="analyzed" invisible="1"/>
                 <p invisible="analyzed">
                     Côte d'Ivoire and Benin moved from 8 to 10 digits. The analysis lists the
-                    old numbers of your contacts; nothing changes until you confirm.
+                    old numbers; nothing changes until you confirm.
                 </p>
                 <group invisible="analyzed and not country_id">
                     <field name="country_id" readonly="analyzed"
                            options="{'no_create': True, 'no_open': True}"
-                           placeholder="Skip these numbers"/>
+                           placeholder="Skip numbers without a country"/>
                 </group>
                 <div class="alert alert-success" role="status" invisible="not analyzed or line_ids">
                     No old phone number found.
@@ -28,13 +28,13 @@
                 </div>
                 <field name="line_ids" invisible="not line_ids" nolabel="1">
                     <list create="0" edit="0" decoration-warning="not new_number">
-                        <field name="partner_id"/>
+                        <field name="record"/>
                         <field name="old_number"/>
                         <field name="new_number"/>
                     </list>
                 </field>
                 <footer>
-                    <button name="action_analyze" type="object" string="Analyze Contacts"
+                    <button name="action_analyze" type="object" string="Analyze Numbers"
                             class="btn-primary" invisible="analyzed" data-hotkey="q"/>
                     <button name="action_convert" type="object" string="Convert Numbers"
                             class="btn-primary" invisible="not ready_count" data-hotkey="q"/>

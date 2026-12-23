@@ -8,7 +8,7 @@ class TestTranslations(TransactionCase):
         self.env["ir.module.module"]._load_module_terms(["phone_numbering_africa"], ["fr_FR"])
         wizard = self.env["phone.numbering.wizard"].with_context(lang="fr_FR").create({})
         arch = wizard.get_view(view_type="form")["arch"]
-        self.assertIn("Analyser les contacts", arch)
+        self.assertIn("Analyser les numéros", arch)
         self.assertIn("rien ne change avant votre confirmation", arch)
         self.assertEqual(wizard.action_convert()["params"]["message"], "0 numéros de téléphone convertis.")
         self.env.flush_all()
