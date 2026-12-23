@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="phone_numbering_wizard_view_form" model="ir.ui.view">
+        <field name="name">phone.numbering.wizard.view.form.inherit.crm</field>
+        <field name="model">phone.numbering.wizard</field>
+        <field name="inherit_id" ref="phone_numbering_africa.phone_numbering_wizard_view_form"/>
+        <field name="arch" type="xml">
+            <field name="record" position="after">
+                <field name="record_type"/>
+            </field>
+        </field>
+    </record>
+
+    <menuitem id="phone_numbering_wizard_menu"
+              name="Convert Old Phone Numbers"
+              action="phone_numbering_africa.phone_numbering_wizard_action"
+              parent="crm.crm_menu_config"
+              groups="base.group_system"
+              sequence="90"/>
+</odoo>
