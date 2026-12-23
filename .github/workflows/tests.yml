@@ -7,8 +7,12 @@ on:
 
 jobs:
   odoo-install:
-    # Install the module and run its tests on Odoo 20 Community.
+    # Install the modules and run their tests on Odoo 20 Community, without then with CRM.
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        modules: [phone_numbering_africa, "phone_numbering_africa,crm"]
     steps:
       - uses: actions/checkout@v4
       - name: Install and test on odoo:20 + postgres:16
@@ -20,6 +24,9 @@ jobs:
           # The image entrypoint reads the database settings from HOST/USER/PASSWORD.
           docker run --rm --network odoo -e HOST=db -e USER=odoo -e PASSWORD=odoo \
             -v "$PWD:/mnt/extra-addons:ro" odoo:20 \
-            odoo -d test -i phone_numbering_africa --test-enable \
-            --test-tags=/phone_numbering_africa --stop-after-init 2>&1 | tee odoo.log
+            odoo -d test -i ${{ matrix.modules }} --test-enable \
+            --test-tags=/phone_numbering_africa,/phone_numbering_africa_crm --stop-after-init 2>&1 | tee odoo.log
           grep -E "0 failed, 0 error\(s\) of [1-9][0-9]* tests" odoo.log
+      - name: Check that the bridge module was installed and tested with CRM
+        if: contains(matrix.modules, 'crm')
+        run: grep -E "phone_numbering_africa_crm.*Starting " odoo.log
