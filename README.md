@@ -11,6 +11,8 @@
 Le module `phone_numbering_africa` convertit les anciens numéros de téléphone ivoiriens et béninois à 8 chiffres de vos contacts Odoo vers les plans actuels à 10 chiffres, avec un aperçu avant toute modification.
 Il fait aussi accepter par Odoo les numéros béninois actuels (`+229 01 …`), que la bibliothèque téléphonique livrée avec Odoo refuse.
 
+Le module `phone_numbering_africa_crm` ajoute les pistes et opportunités CRM au même assistant. Il s'installe seul quand le CRM est présent.
+
 ![Assistant de conversion](phone_numbering_africa/static/description/wizard.jpg)
 
 ### Fonctionnement
@@ -18,7 +20,8 @@ Il fait aussi accepter par Odoo les numéros béninois actuels (`+229 01 …`), 
 - **Contacts > Configuration > Convertir les anciens numéros** (administrateurs) : l'analyse liste l'ancien et le nouveau numéro de chaque contact, archivés compris. Rien ne change avant la confirmation ; une ligne retirée laisse son numéro tel quel.
 - Un numéro est converti seulement si son pays est certain : indicatif `+225` / `+229` dans le numéro, sinon pays du contact ou de sa société, sinon pays choisi dans l'assistant. Le Togo, le Mali, le Burkina Faso et le Niger utilisent aussi 8 chiffres : sans pays, le numéro est ignoré.
 - Les numéros impossibles à convertir (deux numéros dans le même champ, texte, numéros courts ou à valeur ajoutée) sont signalés et restent inchangés.
-- L'ancien numéro reste visible dans l'historique du contact. Relancer l'assistant ne change pas les numéros déjà convertis.
+- **Pistes CRM** : les pistes perdues sont comprises. Sans pays sur la piste, celui de son contact est utilisé. Convertir une piste ne modifie jamais son contact ; à l'inverse, Odoo aligne une piste sur le numéro de son contact quand celui-ci change. L'assistant est aussi dans **CRM > Configuration**.
+- L'ancien numéro reste visible dans l'historique de la fiche. Relancer l'assistant ne change pas les numéros déjà convertis.
 - **Liste noire SMS** : elle est convertie à l'installation, pour qu'un contact désabonné le reste.
 
 ### Règles de conversion
@@ -30,8 +33,8 @@ Il fait aussi accepter par Odoo les numéros béninois actuels (`+229 01 …`), 
 
 ### Limites
 
-- Seuls les contacts et la liste noire sont convertis ; les pistes CRM et les autres modèles ne le sont pas.
-- L'assistant voit les contacts des sociétés actives de l'utilisateur : en multi-société, activez-les toutes avant l'analyse.
+- Seuls les contacts, les pistes CRM et la liste noire sont convertis ; les autres modèles (candidats, employés…) ne le sont pas.
+- L'assistant voit les contacts et les pistes que l'utilisateur peut voir. En multi-société, activez toutes les sociétés avant l'analyse ; pour les pistes, il faut le droit CRM « Tous les documents » ou « Administrateur ».
 - La correction des numéros béninois vaut pour tout le serveur Odoo : si plusieurs bases partagent le même serveur, installez le module sur chacune.
 - Faites une sauvegarde avant de convertir : il n'y a pas d'annulation en masse.
 
@@ -41,9 +44,9 @@ Il fait aussi accepter par Odoo les numéros béninois actuels (`+229 01 …`), 
 
 ### Installation
 
-1. Copiez le dossier `phone_numbering_africa` dans votre chemin d'addons.
+1. Copiez les dossiers `phone_numbering_africa` et `phone_numbering_africa_crm` dans votre chemin d'addons.
 2. Redémarrez Odoo et mettez à jour la liste des applications.
-3. Installez **Phone Numbering Africa**.
+3. Installez **Phone Numbering Africa**. Si une version précédente l'était déjà, mettez-la à jour puis installez aussi **Phone Numbering Africa - CRM**.
 
 ### Versions supportées
 
@@ -62,12 +65,15 @@ Koffi Modeste Junior — [@Junmodeste](https://github.com/Junmodeste)
 The `phone_numbering_africa` module converts the old 8-digit Ivorian and Beninese phone numbers of your Odoo contacts to the current 10-digit plans, with a preview before anything changes.
 It also makes Odoo accept the current Beninese numbers (`+229 01 …`), which the phone library shipped with Odoo refuses.
 
+The `phone_numbering_africa_crm` module adds CRM leads and opportunities to the same wizard. It installs itself when CRM is present.
+
 ### Behavior
 
 - **Contacts > Configuration > Convert Old Phone Numbers** (administrators): the analysis lists the old and new number of each contact, archived ones included. Nothing changes until you confirm; removing a line leaves its number as it is.
 - A number is converted only when its country is certain: `+225` / `+229` in the number, else the country of the contact or its company, else the country chosen in the wizard. Togo, Mali, Burkina Faso and Niger also use 8 digits: without a country, the number is skipped.
 - Numbers that cannot be converted (two numbers in one field, text, short or value-added numbers) are reported and stay unchanged.
-- The old number stays visible in the contact history. Running the wizard again does not change converted numbers.
+- **CRM leads**: lost leads are included. A lead without a country uses the one of its contact. Converting a lead never changes its contact; the other way round, Odoo aligns a lead with the number of its contact when that number changes. The wizard is also in **CRM > Configuration**.
+- The old number stays visible in the history of the record. Running the wizard again does not change converted numbers.
 - **SMS blacklist**: converted on installation, so that an opted-out contact stays opted out.
 
 ### Conversion rules
@@ -79,8 +85,8 @@ It also makes Odoo accept the current Beninese numbers (`+229 01 …`), which th
 
 ### Limits
 
-- Only contacts and the blacklist are converted; CRM leads and other models are not.
-- The wizard sees the contacts of the user's active companies: with several companies, activate them all before the analysis.
+- Only contacts, CRM leads and the blacklist are converted; other models (applicants, employees…) are not.
+- The wizard sees the contacts and leads that the user can see. With several companies, activate them all before the analysis; for leads, the user needs the CRM right "All Documents" or "Administrator".
 - The fix for Beninese numbers applies to the whole Odoo server: if several databases share it, install the module on each of them.
 - Back up before converting: there is no bulk undo.
 
@@ -90,9 +96,9 @@ It also makes Odoo accept the current Beninese numbers (`+229 01 …`), which th
 
 ### Installation
 
-1. Copy the `phone_numbering_africa` folder into your addons path.
+1. Copy the `phone_numbering_africa` and `phone_numbering_africa_crm` folders into your addons path.
 2. Restart Odoo and update the apps list.
-3. Install **Phone Numbering Africa**.
+3. Install **Phone Numbering Africa**. If an earlier version was already installed, upgrade it, then install **Phone Numbering Africa - CRM** too.
 
 ### Supported versions
 
