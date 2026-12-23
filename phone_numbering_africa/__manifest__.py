@@ -1,6 +1,6 @@
 {
     "name": "Phone Numbering Africa (Côte d'Ivoire, Benin)",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "summary": "Move old 8-digit Ivorian and Beninese phone numbers to the current 10-digit plans",
     "category": "Tools",
     "author": "Koffi Modeste Junior",

@@ -22,7 +22,7 @@ class TestPhoneNumberingWizard(TransactionCase):
         return wizard
 
     def _line(self, wizard, partner):
-        return wizard.line_ids.filtered(lambda line: line.partner_id == partner)
+        return wizard.line_ids.filtered(lambda line: line.record == partner)
 
     def test_convert(self):
         ivorian = self._partner("07 12 34 56", self.ci)
@@ -45,7 +45,9 @@ class TestPhoneNumberingWizard(TransactionCase):
         self.assertEqual(togolese.phone, "90 12 34 56")
 
         converted = ivorian | fixed | beninese
-        self.assertFalse(self._analyze().line_ids.partner_id & converted, "a second run finds nothing")
+        second = self._analyze()
+        for partner in converted:
+            self.assertFalse(self._line(second, partner), "a second run finds nothing")
 
     def test_country(self):
         company = self._partner("+225 27 22 41 23 45", self.ci, is_company=True)
@@ -80,6 +82,14 @@ class TestPhoneNumberingWizard(TransactionCase):
         wizard.action_convert()
         self.assertEqual(removed.phone, "07 12 34 56")
         self.assertEqual(edited.phone, "+33 1 23 45 67 89")
+
+    def test_deleted_contact(self):
+        deleted = self._partner("07 12 34 56", self.ci)
+        kept = self._partner("07 12 34 57", self.ci)
+        wizard = self._analyze()
+        deleted.unlink()
+        wizard.action_convert()
+        self.assertEqual(kept.phone, "+225 07 07 12 3457")
 
     def test_old_number_kept_in_chatter(self):
         partner = self._partner("07 12 34 56", self.ci)
