@@ -6,7 +6,6 @@ class PhoneNumberingWizard(models.TransientModel):
 
     @api.model
     def _get_model_names(self):
-        # Contacts first: Odoo then updates the leads that share their number.
         return [*super()._get_model_names(), "crm.lead"]
 
     def _get_country(self, record):
@@ -22,7 +21,10 @@ class PhoneNumberingWizard(models.TransientModel):
 
     def action_convert(self):
         self = self.with_context(phone_numbering_convert=True)
-        return super(PhoneNumberingWizard, self).action_convert()
+        action = super(PhoneNumberingWizard, self).action_convert()
+        # Settle the leads of the converted contacts while the context is there.
+        self.env["crm.lead"].flush_model(["phone"])
+        return action
 
 
 class PhoneNumberingWizardLine(models.TransientModel):
